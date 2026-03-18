@@ -1,0 +1,165 @@
+@use "./styles/button.scss";
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap');
+
+// Light tokens 
+:root {
+  --bg-base: #f7f3f3;
+  --bg-surface: #fdf9f9;
+  --bg-subtle: #f0eaea;
+  --bg-muted: #e8dede;
+
+  --border: #ddd0d0;
+  --border-mid: #c4b0b0;
+
+  --text-primary: #1a1212;
+  --text-secondary: #3d2828;
+  --text-muted: #7a6060;
+  --text-faint: #a89090;
+
+  --accent: #2563eb;
+  --accent-lt: #eff4ff;
+  --accent-ring: rgba(37, 99, 235, 0.12);
+
+  --green: #16a34a;
+  --green-lt: #f0fdf4;
+  --red: #dc2626;
+  --red-lt: #fef2f2;
+  --amber: #d97706;
+  --amber-lt: #fffbeb;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+
+  --r: 6px;
+  --r-lg: 10px;
+  --t: 0.18s ease;
+
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Geist Mono', monospace;
+}
+
+//  Dark tokens ─
+[data-theme="dark"] {
+  --bg-base: #0f0e0d;
+  --bg-surface: #161412;
+  --bg-subtle: #1c1917;
+  --bg-muted: #231f1c;
+
+  --border: #2c2724;
+  --border-mid: #3d3733;
+
+  --text-primary: #f5f0eb;
+  --text-secondary: #c8bfb8;
+  --text-muted: #7a7068;
+  --text-faint: #554e47;
+
+  --accent: #3b82f6;
+  --accent-lt: rgba(59, 130, 246, 0.1);
+  --accent-ring: rgba(59, 130, 246, 0.18);
+
+  --green: #22c55e;
+  --green-lt: rgba(34, 197, 94, 0.1);
+  --red: #f87171;
+  --red-lt: rgba(248, 113, 113, 0.1);
+  --amber: #fbbf24;
+  --amber-lt: rgba(251, 191, 36, 0.1);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+
+// Reset 
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 88vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+// Theme toggle 
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  transition: var(--t);
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: var(--border-mid);
+    color: var(--text-primary);
+    background: var(--bg-muted);
+  }
+}
+
+// Global animations 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade {
+  animation: fadeIn 0.32s ease both;
+}
+
+.fade-up {
+  animation: fadeUp 0.38s ease both;
+}
